@@ -11,7 +11,13 @@ Workflow responsible for automation is [update-quick-start-module.yml](https://g
 - update-quick-start-module.yml will post a PR [example](https://github.com/pytorch/pytorch.github.io/pull/1244) with changes generated in previous step. Please note: If there are no changes between what is already on GitHub and newly generated files, the PR will not be posted. Also if there are any failures during new file generation or PR creation, the GutHub issue with link to a failure will be created.
 - Validation workflows for nightly and release are started and executed on the PR [example](https://github.com/pytorch/pytorch.github.io/pull/1244) posted on previous step. The validation is done by [validate-quick-start-module.yml](https://github.com/pytorch/pytorch.github.io/blob/site/.github/workflows/validate-quick-start-module.yml) workflow
 - User should inspect the PR [example](https://github.com/pytorch/pytorch.github.io/pull/1244), look for any failures in validation jobs and address them. Also open and visually inspect Netlify deployment to make sure there are no errors and website looks correct.
-- Deploy the changes by merging the PR
+- User approves the PR and deploys the changes by merging the PR
 
+# Adding new configuration to a matrix.
+
+Please follow these steps in order to modify the release matrix.
+
+1. Modify generate_binary_build_matrix.py script. The Matrix and installation instructions are managed by [generate_binary_build_matrix.py](https://github.com/pytorch/test-infra/blob/main/tools/scripts/generate_binary_build_matrix.py#L23) script. Which contains supported Python, Cuda, ROCm configurations. All changes with new configuration should be posted the via new PR creation. Here is an [example](https://github.com/pytorch/test-infra/pull/1300) of such PR.
+2. After the PR is merged. Start [update-quick-start-module.yml](https://github.com/pytorch/pytorch.github.io/actions/workflows/update-quick-start-module.yml) workflow. This should start the automation workflow above.
 
 
